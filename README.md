@@ -29,6 +29,20 @@ What the file can hold:
 
 From code, `envfile.Parse` reads the text of a file, and `envfile.Duplicates` and `envfile.Compare` check what it found.
 
+## Exit codes
+
+| Code | What it means |
+| --- | --- |
+| `0` | The check found no problems. |
+| `1` | The check found one or more problems and listed them on standard output. |
+| `2` | Invalid arguments or an unreadable file prevented the check. See standard error for details. |
+
+To stop a build if the check finds problems or cannot run, use the installed command in your build script.
+
+```sh
+practice-envcheck -example .env.example .env || exit 1
+```
+
 ## Work on it
 
 `go test ./...` runs the tests. See [CONTRIBUTING.md](CONTRIBUTING.md) before you open a pull request.
