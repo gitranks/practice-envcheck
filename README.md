@@ -21,6 +21,19 @@ clone it and run it as above.
 | --- | --- |
 | `-example <file>` | Also says which names of the example are missing, and which the example does not have |
 
+## Exit status
+
+- `0`: the file has no problems. A successful `-help` request also exits with `0`.
+- `1`: the file was read and has at least one problem, reported on standard output.
+- `2`: the check could not be made, because an option is wrong or a file cannot be read. The reason is reported on
+  standard error.
+
+A build script can stop when the check finds problems or cannot be made:
+
+```sh
+practice-envcheck -example .env.example .env || exit 1
+```
+
 What the file can hold:
 
 - `NAME=value`, with spaces around the name and the value left out;
